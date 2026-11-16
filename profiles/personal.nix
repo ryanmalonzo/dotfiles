@@ -20,6 +20,7 @@
   dockApps = [
     "/Applications/Brave Browser.app"
     "/Applications/Discord.app"
+    "/Applications/Thunderbird.app"
     "/Applications/Spotify.app"
     "/Applications/Ghostty.app"
     "/Applications/Tailscale.app"

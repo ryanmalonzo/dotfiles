@@ -106,6 +106,7 @@
       "raycast"
       "spotify"
       "tailscale-app"
+      "thunderbird"
       "yaak"
     ];
   };
