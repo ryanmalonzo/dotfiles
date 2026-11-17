@@ -41,7 +41,7 @@
           yarn w server dev
           ;;
         "$HOME"/dev/app-desktop*)
-          yarn dev
+          pnpm dev
           ;;
         *)
           return 1
