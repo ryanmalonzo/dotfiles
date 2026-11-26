@@ -56,6 +56,7 @@
     statix
     tree
     tree-sitter
+    typescript-language-server
     uv
     yq-go
   ];
