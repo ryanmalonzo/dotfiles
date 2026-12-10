@@ -37,10 +37,7 @@
 
     dev() {
       case "$PWD" in
-        "$HOME"/dev/spendesk*)
-          yarn w server dev
-          ;;
-        "$HOME"/dev/app-desktop*)
+        "$HOME"/dev/spendesk*|"$HOME"/dev/app-desktop*)
           pnpm dev
           ;;
         *)
