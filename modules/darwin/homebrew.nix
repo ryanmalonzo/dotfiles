@@ -5,20 +5,28 @@ _: {
     onActivation = {
       autoUpdate = true;
       upgrade = true;
-      extraEnv.HOMEBREW_NO_REQUIRE_TAP_TRUST = "1";
     };
-    # tfenv is a brew (not a Nixpkgs) package: the Nix store is read-only, so
-    # tfenv's own installer can't write installed Terraform versions under its
-    # nixpkgs-provided share dir, breaking `tfenv install`/`tfenv use`.
-    taps = [
-      "FelixKratz/formulae"
-      "hashicorp/tap"
-      "netbirdio/tap"
-    ];
+    # Homebrew refuses to load anything from a non-official tap that is not
+    # trusted; marking the taps covers bare names like `borders` as well.
+    taps =
+      map
+        (name: {
+          inherit name;
+          trusted = true;
+        })
+        [
+          "FelixKratz/formulae"
+          "hashicorp/tap"
+          "netbirdio/tap"
+          "nikitabobko/tap"
+        ];
     brews = [
       "borders"
       "helm"
       "mole"
+      # tfenv is a brew (not a Nixpkgs) package: the Nix store is read-only, so
+      # tfenv's own installer can't write installed Terraform versions under its
+      # nixpkgs-provided share dir, breaking `tfenv install`/`tfenv use`.
       "tfenv"
       "gh"
       "git"
