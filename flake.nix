@@ -45,7 +45,10 @@
           username = "ryanmalonzo";
           modules = [ ./hosts/Ryans-MacBook-Pro.nix ];
         };
-        D46HNH3H22.username = "ryan.malonzo";
+        D46HNH3H22 = {
+          username = "ryan.malonzo";
+          modules = [ ./hosts/D46HNH3H22.nix ];
+        };
       };
     };
 }

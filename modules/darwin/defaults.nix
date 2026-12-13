@@ -1,5 +1,4 @@
-{ lib, ... }:
-{
+_: {
   system.defaults = {
     NSGlobalDomain = {
       ApplePressAndHoldEnabled = false;
@@ -19,20 +18,6 @@
       expose-group-apps = true;
       mineffect = "scale";
       mru-spaces = false;
-      # Host-specific apps are inserted before System Settings.
-      persistent-apps = lib.mkMerge [
-        [
-          "/Applications/Brave Browser.app"
-          "/Applications/Slack.app"
-          "/Applications/Discord.app"
-          "/Applications/Ghostty.app"
-          "/Applications/Thunderbird.app"
-          "/Applications/Spotify.app"
-          "/Applications/Tailscale.app"
-          "/Applications/TablePlus.app"
-        ]
-        (lib.mkAfter [ "/System/Applications/System Settings.app" ])
-      ];
       tilesize = 50;
       show-recents = false;
       wvous-br-corner = 1;
