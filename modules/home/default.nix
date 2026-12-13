@@ -103,5 +103,6 @@
     ./programs/git.nix
     ./programs/lazygit.nix
     ./programs/shell.nix
+    ./spendesk.nix
   ];
 }

@@ -1,5 +1,4 @@
-# Company tooling and credentials. Imported by hosts/work.nix; import it from
-# any other host to work on Spendesk from that machine.
+# Company tooling and credentials.
 {
   config,
   lib,
