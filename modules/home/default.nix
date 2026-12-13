@@ -6,54 +6,63 @@
   ...
 }:
 {
-  home.stateVersion = "25.11";
+  home = {
+    stateVersion = "25.11";
+
+    sessionPath = [
+      "$HOME/.local/bin"
+      "$HOME/.volta/bin"
+      "$HOME/go/bin"
+    ];
+
+    sessionVariables = {
+      CLAUDE_CODE_AUTO_CONNECT_IDE = "1";
+      EDITOR = "nvim";
+      ENABLE_LSP_TOOL = "1";
+      GH_TELEMETRY = "false";
+      LANG = "en_US.UTF-8";
+      VOLTA_HOME = "$HOME/.volta";
+      SOPS_AGE_KEY_FILE = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
+    };
+
+    packages = with pkgs; [
+      age
+      argocd
+      cargo
+      csview
+      deadnix
+      delta
+      fd
+      fzf
+      glow
+      go
+      jless
+      kubectl
+      kubeseal
+      neovim
+      nixd
+      nixfmt
+      ruff
+      sops
+      statix
+      tree
+      tree-sitter
+      typescript-language-server
+      uv
+      yq-go
+    ];
+
+    file = {
+      "Desktop/raycast.rayconfig".source = ../../config/raycast/raycast.rayconfig;
+      ".config/ghostty/config.ghostty".source = ../../config/ghostty/config.ghostty;
+      ".aerospace.toml".source = ../../config/aerospace/.aerospace.toml;
+      ".claude/CLAUDE.md".source = ../../config/claude/CLAUDE.md;
+    };
+  };
 
   programs.home-manager.enable = true;
 
   fonts.fontconfig.enable = true;
-
-  home.sessionPath = [
-    "$HOME/.local/bin"
-    "$HOME/.volta/bin"
-    "$HOME/go/bin"
-  ];
-
-  home.sessionVariables = {
-    CLAUDE_CODE_AUTO_CONNECT_IDE = "1";
-    EDITOR = "nvim";
-    ENABLE_LSP_TOOL = "1";
-    GH_TELEMETRY = "false";
-    LANG = "en_US.UTF-8";
-    VOLTA_HOME = "$HOME/.volta";
-    SOPS_AGE_KEY_FILE = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
-  };
-
-  home.packages = with pkgs; [
-    age
-    argocd
-    cargo
-    csview
-    deadnix
-    delta
-    fd
-    fzf
-    glow
-    go
-    jless
-    kubectl
-    kubeseal
-    neovim
-    nixd
-    nixfmt
-    ruff
-    sops
-    statix
-    tree
-    tree-sitter
-    typescript-language-server
-    uv
-    yq-go
-  ];
 
   editorconfig = {
     enable = true;
@@ -81,14 +90,6 @@
   programs.zsh.initContent = lib.mkBefore ''
     eval "$(/opt/homebrew/bin/brew shellenv)"
   '';
-
-  home.file."Desktop/raycast.rayconfig".source = ../../config/raycast/raycast.rayconfig;
-
-  home.file.".config/ghostty/config.ghostty".source = ../../config/ghostty/config.ghostty;
-
-  home.file.".aerospace.toml".source = ../../config/aerospace/.aerospace.toml;
-
-  home.file.".claude/CLAUDE.md".source = ../../config/claude/CLAUDE.md;
 
   imports = [
     ./programs/bat.nix

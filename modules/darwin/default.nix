@@ -11,6 +11,12 @@
     ./homebrew.nix
   ];
 
+  system = {
+    primaryUser = username;
+    stateVersion = 6;
+    startup.chime = false;
+  };
+
   nix.enable = false;
   nixpkgs.overlays = [
     (_: prev: {
@@ -19,8 +25,6 @@
       });
     })
   ];
-  system.primaryUser = username;
-  system.stateVersion = 6;
   nixpkgs.config.allowUnfree = true;
   security.pam.services.sudo_local.touchIdAuth = true;
   users.users.${username}.home = "/Users/${username}";
@@ -30,7 +34,6 @@
 
   programs.zsh.enable = true;
 
-  system.startup.chime = false;
   power.restartAfterFreeze = true;
 
   fonts.packages = [ pkgs.maple-mono.NF ];
