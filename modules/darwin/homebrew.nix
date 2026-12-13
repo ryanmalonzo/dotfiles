@@ -13,6 +13,7 @@ _: {
     taps = [
       "FelixKratz/formulae"
       "hashicorp/tap"
+      "netbirdio/tap"
     ];
     brews = [
       "borders"
@@ -24,6 +25,7 @@ _: {
       "ripgrep"
       "volta"
       "hashicorp/tap/vault"
+      "netbirdio/tap/netbird"
     ];
     casks = [
       "brave-browser"
@@ -31,6 +33,7 @@ _: {
       "claude-code@latest"
       "discord"
       "ghostty"
+      "netbirdio/tap/netbird-ui"
       "nikitabobko/tap/aerospace"
       "orbstack"
       "postman"
