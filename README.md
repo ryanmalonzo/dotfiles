@@ -21,7 +21,7 @@ cd ~/dotfiles
 # 5. Restore age key from vault into ~/.config/sops/age/keys.txt
 
 # 6. First activation
-sudo nix run nix-darwin/nix-darwin-26.05#darwin-rebuild -- switch --flake .#<host>
+sudo nix run nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch --flake .#<host>
 ```
 
 After the first switch, use `sudo darwin-rebuild switch --flake .#<host>` instead.
