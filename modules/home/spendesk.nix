@@ -1,3 +1,5 @@
+# Company tooling and credentials. Imported by hosts/work.nix; import it from
+# any other host to work on Spendesk from that machine.
 {
   pkgs,
   self,
@@ -5,6 +7,8 @@
   ...
 }:
 {
+  programs.git.settings.user.email = "ryan.malonzo@spendesk.com";
+
   home.packages = with pkgs; [
     ngrok
     vault
@@ -21,10 +25,18 @@
     VOLTA_HOME = "$HOME/.volta";
   };
 
-  sops.secrets.gh_token = { sopsFile = "${self}/secrets/work.yaml"; };
-  sops.secrets.github_token = { sopsFile = "${self}/secrets/work.yaml"; };
-  sops.secrets.lokalise_api_token = { sopsFile = "${self}/secrets/work.yaml"; };
-  sops.secrets.npm_token = { sopsFile = "${self}/secrets/work.yaml"; };
+  sops.secrets.gh_token = {
+    sopsFile = "${self}/secrets/work.yaml";
+  };
+  sops.secrets.github_token = {
+    sopsFile = "${self}/secrets/work.yaml";
+  };
+  sops.secrets.lokalise_api_token = {
+    sopsFile = "${self}/secrets/work.yaml";
+  };
+  sops.secrets.npm_token = {
+    sopsFile = "${self}/secrets/work.yaml";
+  };
 
   programs.zsh.shellAliases.dbc = "db-connect";
 

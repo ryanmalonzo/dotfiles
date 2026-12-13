@@ -1,22 +1,28 @@
 {
+  config,
   pkgs,
   username,
-  homeDirectory,
-  hostname,
-  timeZone,
   ...
 }:
 {
+  imports = [ ./home-manager.nix ];
+
   nix.enable = false;
+  nixpkgs.overlays = [
+    (_: prev: {
+      direnv = prev.direnv.overrideAttrs (_: {
+        doCheck = false;
+      });
+    })
+  ];
   system.primaryUser = username;
   system.stateVersion = 6;
   nixpkgs.config.allowUnfree = true;
   security.pam.services.sudo_local.touchIdAuth = true;
-  users.users.${username}.home = homeDirectory;
+  users.users.${username}.home = "/Users/${username}";
 
-  networking.hostName = hostname;
-  networking.computerName = hostname;
-  time.timeZone = timeZone;
+  networking.computerName = config.networking.hostName;
+  time.timeZone = "Europe/Paris";
 
   programs.zsh.enable = true;
 
@@ -94,7 +100,12 @@
     # tfenv's own installer can't write installed Terraform versions under its
     # nixpkgs-provided share dir, breaking `tfenv install`/`tfenv use`.
     taps = [ "FelixKratz/formulae" ];
-    brews = [ "borders" "helm" "mole" "tfenv" ];
+    brews = [
+      "borders"
+      "helm"
+      "mole"
+      "tfenv"
+    ];
     casks = [
       "brave-browser"
       "claude"

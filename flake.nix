@@ -16,67 +16,32 @@
       self,
       nixpkgs,
       nix-darwin,
-      home-manager,
-      sops-nix,
       ...
     }@inputs:
     let
-      mkSystem =
-        {
-          profile,
-          darwinModules ? [ ],
-          homeModules ? [ ],
-          system ? "aarch64-darwin",
-        }:
+      mkHost =
+        { username, hostModule }:
         nix-darwin.lib.darwinSystem {
-          inherit system;
-          specialArgs = profile // {
-            inherit inputs self;
-          };
+          system = "aarch64-darwin";
+          specialArgs = { inherit inputs self username; };
           modules = [
-            {
-              nixpkgs.overlays = [
-                (_: prev: {
-                  direnv = prev.direnv.overrideAttrs (_: {
-                    doCheck = false;
-                  });
-                })
-              ];
-            }
-            ./modules/darwin/default.nix
-          ]
-          ++ darwinModules
-          ++ [
-            home-manager.darwinModules.home-manager
-            {
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.backupFileExtension = "backup";
-              home-manager.extraSpecialArgs = profile // {
-                inherit inputs self;
-              };
-              home-manager.users.${profile.username}.imports = [
-                ./modules/home/default.nix
-                sops-nix.homeManagerModules.sops
-              ]
-              ++ homeModules;
-            }
+            ./modules/darwin
+            hostModule
           ];
         };
     in
     {
       formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt-tree;
 
-      darwinConfigurations.personal = mkSystem {
-        profile = import ./profiles/personal.nix;
-        darwinModules = [ ./modules/darwin/personal.nix ];
-        homeModules = [ ./modules/home/personal.nix ];
-      };
-
-      darwinConfigurations.work = mkSystem {
-        profile = import ./profiles/work.nix;
-        darwinModules = [ ./modules/darwin/work.nix ];
-        homeModules = [ ./modules/home/work.nix ];
+      darwinConfigurations = {
+        personal = mkHost {
+          username = "ryanmalonzo";
+          hostModule = ./hosts/personal.nix;
+        };
+        work = mkHost {
+          username = "ryan.malonzo";
+          hostModule = ./hosts/work.nix;
+        };
       };
     };
 }

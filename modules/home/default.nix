@@ -1,14 +1,11 @@
 {
+  config,
   lib,
   pkgs,
   self,
-  username,
-  homeDirectory,
   ...
 }:
 {
-  home.username = username;
-  home.homeDirectory = homeDirectory;
   home.stateVersion = "25.11";
 
   programs.home-manager.enable = true;
@@ -28,7 +25,7 @@
     GH_TELEMETRY = "false";
     LANG = "en_US.UTF-8";
     NPM_CONFIG_PREFIX = "$HOME/.npm-global";
-    SOPS_AGE_KEY_FILE = "${homeDirectory}/.config/sops/age/keys.txt";
+    SOPS_AGE_KEY_FILE = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
   };
 
   home.packages = with pkgs; [
@@ -79,7 +76,7 @@
   };
 
   sops = {
-    age.keyFile = "${homeDirectory}/.config/sops/age/keys.txt";
+    age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
     defaultSopsFile = "${self}/secrets/common.yaml";
     secrets.git_signing_key = { };
   };
