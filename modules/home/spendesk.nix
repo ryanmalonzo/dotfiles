@@ -8,15 +8,24 @@
   ...
 }:
 {
-  home.packages = with pkgs; [
-    ngrok
-    yarn
-  ];
+  home = {
+    packages = with pkgs; [ ngrok ];
 
-  home.sessionVariables = {
-    DD_SITE = "datadoghq.eu";
-    DD_TRACE_ENABLED = "false";
-    VAULT_ADDR = "https://vault-k8s.tools.spendesk.services";
+    sessionVariables = {
+      DD_SITE = "datadoghq.eu";
+      DD_TRACE_ENABLED = "false";
+      VAULT_ADDR = "https://vault-k8s.tools.spendesk.services";
+    };
+
+    # Repositories that use yarn pin their own version through Volta; this is
+    # the classic yarn for those that do not.
+    activation.voltaDefaultYarn = lib.hm.dag.entryAfter [ "voltaDefaultNode" ] ''
+      volta=/opt/homebrew/bin/volta
+      if [ -x "$volta" ] && [ -z "$("$volta" list yarn --default --format plain)" ]; then
+        "$volta" install yarn@1 \
+          || echo "volta: could not install a default yarn, run 'volta install yarn@1'" >&2
+      fi
+    '';
   };
 
   sops.secrets =
