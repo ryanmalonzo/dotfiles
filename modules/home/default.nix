@@ -98,10 +98,6 @@
     secrets.git_signing_key = { };
   };
 
-  programs.zsh.initContent = lib.mkBefore ''
-    eval "$(/opt/homebrew/bin/brew shellenv)"
-  '';
-
   imports = [
     ./programs/bat.nix
     ./programs/git.nix
