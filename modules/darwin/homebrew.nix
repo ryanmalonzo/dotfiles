@@ -16,7 +16,9 @@
       "helm"
       "mole"
       "tfenv"
-      # Also in devenv's Brewfile; declared here so the personal machine has it too.
+      "gh"
+      "git"
+      "ripgrep"
       "volta"
     ];
     casks = [

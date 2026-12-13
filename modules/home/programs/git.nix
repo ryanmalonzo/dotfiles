@@ -36,6 +36,7 @@ in
 
   programs.git = {
     enable = true;
+    package = null; # installed by Homebrew, like devenv does (see modules/darwin/homebrew.nix)
     ignores = [ ".serena/" ];
     settings = {
       commit.gpgSign = true;

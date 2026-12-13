@@ -37,7 +37,6 @@
     delta
     fd
     fzf
-    gh
     glow
     go
     jless
@@ -46,7 +45,6 @@
     neovim
     nixd
     nixfmt
-    ripgrep
     ruff
     sops
     statix
