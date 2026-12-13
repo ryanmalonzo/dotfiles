@@ -28,6 +28,7 @@
           "/Applications/Thunderbird.app"
           "/Applications/Spotify.app"
           "/Applications/Tailscale.app"
+          "/Applications/TablePlus.app"
         ]
         (lib.mkAfter [ "/System/Applications/System Settings.app" ])
       ];

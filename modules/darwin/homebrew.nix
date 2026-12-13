@@ -10,7 +10,10 @@ _: {
     # tfenv is a brew (not a Nixpkgs) package: the Nix store is read-only, so
     # tfenv's own installer can't write installed Terraform versions under its
     # nixpkgs-provided share dir, breaking `tfenv install`/`tfenv use`.
-    taps = [ "FelixKratz/formulae" ];
+    taps = [
+      "FelixKratz/formulae"
+      "hashicorp/tap"
+    ];
     brews = [
       "borders"
       "helm"
@@ -20,6 +23,7 @@ _: {
       "git"
       "ripgrep"
       "volta"
+      "hashicorp/tap/vault"
     ];
     casks = [
       "brave-browser"
@@ -29,8 +33,11 @@ _: {
       "ghostty"
       "nikitabobko/tap/aerospace"
       "orbstack"
+      "postman"
+      "protonvpn"
       "raycast"
       "spotify"
+      "tableplus"
       "tailscale-app"
       "thunderbird"
       "yaak"
