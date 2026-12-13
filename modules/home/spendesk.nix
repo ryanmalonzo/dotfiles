@@ -33,7 +33,6 @@
       });
 
   programs = {
-    git.settings.user.email = "ryan.malonzo@spendesk.com";
     zsh = {
       shellAliases.dbc = "db-connect";
       initContent = ''

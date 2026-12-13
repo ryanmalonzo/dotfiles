@@ -1,14 +1,10 @@
-{
-  config,
-  lib,
-  ...
-}:
+{ config, ... }:
 let
+  email = "64932650+ryanmalonzo@users.noreply.github.com";
   signingKeyPublic = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA3VolUY+dMMyQoCZQS2XhWAgyEH9EFhiDsbWpH6IAod";
 in
 {
-  home.file.".config/git/allowed_signers".text =
-    "${config.programs.git.settings.user.email} ${signingKeyPublic}\n";
+  home.file.".config/git/allowed_signers".text = "${email} ${signingKeyPublic}\n";
 
   programs.ssh = {
     enable = true;
@@ -65,7 +61,7 @@ in
         updateRefs = true;
       };
       user = {
-        email = lib.mkDefault "64932650+ryanmalonzo@users.noreply.github.com";
+        inherit email;
         name = "Ryan Malonzo";
         signingKey = config.sops.secrets.git_signing_key.path;
       };
