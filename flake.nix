@@ -19,29 +19,33 @@
       ...
     }@inputs:
     let
+      # The attribute name is the machine's hostname, which is what
+      # darwin-rebuild looks up when no configuration is named.
       mkHost =
-        { username, hostModule }:
+        hostname:
+        {
+          username,
+          modules ? [ ],
+        }:
         nix-darwin.lib.darwinSystem {
           system = "aarch64-darwin";
           specialArgs = { inherit inputs self username; };
           modules = [
             ./modules/darwin
-            hostModule
-          ];
+            { networking.hostName = hostname; }
+          ]
+          ++ modules;
         };
     in
     {
       formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt-tree;
 
-      darwinConfigurations = {
-        personal = mkHost {
+      darwinConfigurations = nixpkgs.lib.mapAttrs mkHost {
+        Ryans-MacBook-Pro = {
           username = "ryanmalonzo";
-          hostModule = ./hosts/personal.nix;
+          modules = [ ./hosts/Ryans-MacBook-Pro.nix ];
         };
-        work = mkHost {
-          username = "ryan.malonzo";
-          hostModule = ./hosts/work.nix;
-        };
+        D46HNH3H22.username = "ryan.malonzo";
       };
     };
 }

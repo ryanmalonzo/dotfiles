@@ -1,6 +1,4 @@
 _: {
-  networking.hostName = "Ryans-MacBook-Pro";
-
   homebrew = {
     # Nothing outside this repository is installed on this machine, so
     # whatever is not declared gets removed.

@@ -21,10 +21,10 @@ cd ~/dotfiles
 # 5. Restore age key from vault into ~/.config/sops/age/keys.txt
 
 # 6. First activation
-sudo nix run nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch --flake .#<host>
+sudo nix run nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch --flake .#<hostname>
 ```
 
-After the first switch, use `sudo darwin-rebuild switch --flake .#<host>` instead.
+After the first switch, the hostname is set and `sudo darwin-rebuild switch --flake .` is enough.
 
 ## Secrets
 
@@ -39,7 +39,7 @@ sops secrets/common.yaml
 ## Commands
 
 ```sh
-sudo darwin-rebuild switch --flake .#personal  # or .#work
+sudo darwin-rebuild switch --flake .
 nix flake check
 nix fmt
 ```
