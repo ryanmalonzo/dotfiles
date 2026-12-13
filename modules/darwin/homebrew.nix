@@ -16,6 +16,9 @@
       "helm"
       "mole"
       "tfenv"
+      # Also in devenv's Brewfile; declaring it here keeps `zap` from removing
+      # it on a machine where ./setup was run.
+      "volta"
     ];
     casks = [
       "brave-browser"

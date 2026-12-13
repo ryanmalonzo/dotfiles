@@ -14,7 +14,7 @@
 
   home.sessionPath = [
     "$HOME/.local/bin"
-    "$HOME/.npm-global/bin"
+    "$HOME/.volta/bin"
     "$HOME/go/bin"
   ];
 
@@ -24,7 +24,7 @@
     ENABLE_LSP_TOOL = "1";
     GH_TELEMETRY = "false";
     LANG = "en_US.UTF-8";
-    NPM_CONFIG_PREFIX = "$HOME/.npm-global";
+    VOLTA_HOME = "$HOME/.volta";
     SOPS_AGE_KEY_FILE = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
   };
 
@@ -46,7 +46,6 @@
     neovim
     nixd
     nixfmt
-    nodejs
     ripgrep
     ruff
     sops

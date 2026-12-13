@@ -12,17 +12,13 @@
   home.packages = with pkgs; [
     ngrok
     vault
-    volta
     yarn
   ];
-
-  home.sessionPath = [ "$HOME/.volta/bin" ];
 
   home.sessionVariables = {
     DD_SITE = "datadoghq.eu";
     DD_TRACE_ENABLED = "false";
     VAULT_ADDR = "https://vault-k8s.tools.spendesk.services";
-    VOLTA_HOME = "$HOME/.volta";
   };
 
   sops.secrets.gh_token = {
