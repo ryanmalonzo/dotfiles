@@ -21,7 +21,7 @@
     activation.voltaDefaultYarn = lib.hm.dag.entryAfter [ "voltaDefaultNode" ] ''
       volta=/opt/homebrew/bin/volta
       if [ -x "$volta" ] && [ -z "$("$volta" list yarn --default --format plain)" ]; then
-        "$volta" install yarn@1 \
+        PATH="$HOME/.volta/bin:$PATH" "$volta" install yarn@1 \
           || echo "volta: could not install a default yarn, run 'volta install yarn@1'" >&2
       fi
     '';

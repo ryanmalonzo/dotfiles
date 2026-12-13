@@ -9,13 +9,15 @@
   home = {
     stateVersion = "25.11";
 
-    # Volta has no declarative configuration: create its shims and install a
-    # default Node once, so node and npm exist outside of pinned projects. The
-    # Volta formula is installed by Homebrew activation, which runs earlier.
+    # Volta has no declarative configuration: install a default Node once, so
+    # node and npm exist outside of pinned projects. Installing a tool also
+    # creates the shims. The Volta formula is installed by Homebrew activation,
+    # which runs earlier. Volta prints a note when its shim directory is not on
+    # PATH, which it is not during activation.
     activation.voltaDefaultNode = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       volta=/opt/homebrew/bin/volta
       if [ -x "$volta" ] && [ -z "$("$volta" list node --default --format plain)" ]; then
-        "$volta" setup && "$volta" install node \
+        PATH="$HOME/.volta/bin:$PATH" "$volta" install node \
           || echo "volta: could not install a default Node, run 'volta install node'" >&2
       fi
     '';
