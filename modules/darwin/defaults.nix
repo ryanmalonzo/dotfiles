@@ -23,6 +23,7 @@
       persistent-apps = lib.mkMerge [
         [
           "/Applications/Brave Browser.app"
+          "/Applications/Slack.app"
           "/Applications/Discord.app"
           "/Applications/Ghostty.app"
           "/Applications/Thunderbird.app"

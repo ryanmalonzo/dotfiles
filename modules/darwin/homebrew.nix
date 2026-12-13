@@ -36,6 +36,7 @@ _: {
       "postman"
       "protonvpn"
       "raycast"
+      "slack"
       "spotify"
       "tableplus"
       "tailscale-app"
