@@ -6,30 +6,6 @@ in
 {
   home.file.".config/git/allowed_signers".text = "${email} ${signingKeyPublic}\n";
 
-  programs.ssh = {
-    enable = true;
-    enableDefaultConfig = false;
-    # Must stay first in the generated config; OrbStack requires its Include
-    # to precede any Host/Match blocks.
-    includes = [ "~/.orbstack/ssh/config" ];
-    settings."*" = {
-      ForwardAgent = false;
-      AddKeysToAgent = "no";
-      Compression = false;
-      ServerAliveInterval = 0;
-      ServerAliveCountMax = 3;
-      HashKnownHosts = false;
-      UserKnownHostsFile = "~/.ssh/known_hosts";
-      ControlMaster = "no";
-      ControlPath = "~/.ssh/master-%r@%n:%p";
-      ControlPersist = "no";
-    };
-    settings."github.com" = {
-      IdentitiesOnly = true;
-      IdentityFile = config.sops.secrets.git_signing_key.path;
-    };
-  };
-
   programs.git = {
     enable = true;
     package = null; # installed by Homebrew, like devenv does (see modules/darwin/homebrew.nix)

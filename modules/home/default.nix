@@ -39,6 +39,8 @@
     packages = with pkgs; [
       age
       argocd
+      biome
+      bun
       cargo
       csview
       deadnix
@@ -103,6 +105,7 @@
     ./programs/git.nix
     ./programs/lazygit.nix
     ./programs/shell.nix
+    ./programs/ssh.nix
     ./spendesk.nix
   ];
 }
