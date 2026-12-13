@@ -10,7 +10,6 @@
 {
   home.packages = with pkgs; [
     ngrok
-    vault
     yarn
   ];
 
