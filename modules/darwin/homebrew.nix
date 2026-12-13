@@ -16,8 +16,7 @@
       "helm"
       "mole"
       "tfenv"
-      # Also in devenv's Brewfile; declaring it here keeps `zap` from removing
-      # it on a machine where ./setup was run.
+      # Also in devenv's Brewfile; declared here so the personal machine has it too.
       "volta"
     ];
     casks = [
