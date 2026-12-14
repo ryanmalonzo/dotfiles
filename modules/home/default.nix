@@ -22,6 +22,16 @@
       fi
     '';
 
+    # gh extensions have no declarative configuration: install gh-stack once.
+    # The gh formula is installed by Homebrew activation, which runs earlier.
+    activation.ghStackExtension = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      gh=/opt/homebrew/bin/gh
+      if [ -x "$gh" ] && ! "$gh" extension list | grep -q "github/gh-stack"; then
+        "$gh" extension install github/gh-stack \
+          || echo "gh: could not install gh-stack, run 'gh extension install github/gh-stack'" >&2
+      fi
+    '';
+
     sessionPath = [
       "$HOME/.local/bin"
       "$HOME/.volta/bin"
