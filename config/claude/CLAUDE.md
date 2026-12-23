@@ -1,8 +1,7 @@
 # General instructions
 - Only add comments over non-obvious pieces of code that does not follow an existing pattern; well-written code should be self-explanatory.
 - Always use idiomatic, full-length variable names; never use abbreviations.
-- Never commit changes yourself, let the user do it.
-- When you do commit (only when explicitly asked), write the commit message as a title only: never add a description (body), and never add a `Co-Authored-By` line or any other attribution trailer.
+- When you commit, write the commit message as a title only: never add a description (body), and never add a `Co-Authored-By` line or any other attribution trailer.
 - When asked to open a PR, never add a watermark or attribution line (e.g. "Generated with Claude Code") at the end of the PR description.
 - Keep exploration scoped to the given context: search/read only what's relevant to the task, don't sweep unrelated files or directories "just in case". If scope is unclear, ask before broadening.
 - Prefer Serena MCP over grep/Read for symbol navigation: definitions, callers, references, call hierarchies. Its symbol-graph tools return minimal context instead of whole files. Fall back to grep/Read for plain text search (strings, comments, config values) or when Serena has no project index available.
@@ -16,6 +15,3 @@
 
 # Linting
 - Only run linting/type checking commands on code you've explicitly touched. The rest will be caught during CI.
-
-# Running tests
-- Avoid running costly test/build commands (e.g. full service or integration suites); prefer asking the user to run them themself. Unit tests are fine to run.
