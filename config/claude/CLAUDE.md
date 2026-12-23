@@ -9,6 +9,16 @@
 - If I remove a code comment following your changes, don't add it back unless the behavior or implementation genuinely changed.
 - When you realize you were wrong, say what you claimed, what the evidence actually showed, and what the correct conclusion is. Do not apologize or express remorse; a plain correction is enough.
 
+# PR descriptions
+- Keep the repository's PR template (headings and checklist). Without a template, use `Context`, `Solution` and `How did you QA your code?`.
+- Write one-liners: straightforward, no padding.
+- Context: one bullet with the ticket link, then the problem (not the solution) in one sentence.
+- Solution: one bullet per behaviour change, saying what changes and why in a single sentence. Don't narrate the diff (files, functions, wiring).
+- State impact on consumers a reviewer would worry about (what keeps working, what is now refused), claiming only what was checked.
+- QA: one line on what was tested, and only tick checklist boxes that are true.
+- When a behaviour change is hard to picture, add a short example with numbers (a small before/after table).
+- When later commits change behaviour, update the description in the same style.
+
 # Auto mode
 - Never use WRITE `gh` commands such as, but not limited to, creating a comment on a Pull Request, without being explicitly asked.
 - When faced with an implementation decision, always prefer following existing patterns rather than introducing new ones.
