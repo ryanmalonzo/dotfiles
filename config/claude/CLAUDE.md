@@ -11,6 +11,7 @@
 
 # PR descriptions
 - When asked to open a PR, always open it as a draft.
+- When asked to stack a PR, use the `gh stack` extension; don't just open a plain PR with the first feature branch as its base.
 - Keep the repository's PR template (headings and checklist). Without a template, use `Context`, `Solution` and `How did you QA your code?`.
 - Write one-liners: straightforward, no padding.
 - Context: one bullet with the ticket link, then the problem (not the solution) in one sentence.
