@@ -10,6 +10,7 @@
 - When you realize you were wrong, say what you claimed, what the evidence actually showed, and what the correct conclusion is. Do not apologize or express remorse; a plain correction is enough.
 
 # PR descriptions
+- When asked to open a PR, always open it as a draft.
 - Keep the repository's PR template (headings and checklist). Without a template, use `Context`, `Solution` and `How did you QA your code?`.
 - Write one-liners: straightforward, no padding.
 - Context: one bullet with the ticket link, then the problem (not the solution) in one sentence.
