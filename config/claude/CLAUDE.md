@@ -1,5 +1,4 @@
 # General instructions
-- Never spawn subagents for code exploration unless explicitly asked.
 - Only add comments over non-obvious pieces of code that does not follow an existing pattern; well-written code should be self-explanatory.
 - Always use idiomatic, full-length variable names; never use abbreviations.
 - Never commit changes yourself, let the user do it.
