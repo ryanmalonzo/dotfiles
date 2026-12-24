@@ -47,6 +47,7 @@ _: {
       "postman"
       "protonvpn"
       "raycast"
+      "rex-app"
       "slack"
       "spotify"
       "tableplus"

@@ -13,6 +13,7 @@ _: {
     "/Applications/Thunderbird.app"
     "/Applications/Spotify.app"
     "/Applications/Ghostty.app"
+    "/Applications/Rex.app"
     "/Applications/Tailscale.app"
     "/System/Applications/System Settings.app"
   ];
