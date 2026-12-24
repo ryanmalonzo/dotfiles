@@ -48,7 +48,6 @@
         "gh_token"
         "github_token"
         "lokalise_api_token"
-        "npm_token"
       ]
       (_: {
         sopsFile = "${self}/secrets/work.yaml";
@@ -62,7 +61,6 @@
         export GITHUB_TOKEN=$(cat ${config.sops.secrets.github_token.path})
         export HOMEBREW_GITHUB_API_TOKEN=$(cat ${config.sops.secrets.github_token.path})
         export LOKALISE_API_TOKEN=$(cat ${config.sops.secrets.lokalise_api_token.path})
-        export NPM_TOKEN=$(cat ${config.sops.secrets.npm_token.path})
 
         dev() {
           case "$PWD" in
