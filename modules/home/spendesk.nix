@@ -25,6 +25,17 @@
           || echo "volta: could not install a default yarn, run 'volta install yarn@1'" >&2
       fi
     '';
+
+    # Volta only shims pnpm: without an installed version, the shim fails with
+    # "Could not find executable". Repositories pin their own version through
+    # the packageManager field, which pnpm resolves itself.
+    activation.voltaDefaultPnpm = lib.hm.dag.entryAfter [ "voltaDefaultNode" ] ''
+      volta=/opt/homebrew/bin/volta
+      if [ -x "$volta" ] && [ -z "$("$volta" list pnpm --default --format plain)" ]; then
+        PATH="$HOME/.volta/bin:$PATH" "$volta" install pnpm \
+          || echo "volta: could not install a default pnpm, run 'volta install pnpm'" >&2
+      fi
+    '';
   };
 
   sops.secrets =
