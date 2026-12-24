@@ -40,6 +40,7 @@
 
     sessionVariables = {
       CLAUDE_CODE_AUTO_CONNECT_IDE = "1";
+      CLAUDE_CODE_HORIZONTAL_SCROLL = "0";
       EDITOR = "nvim";
       ENABLE_LSP_TOOL = "1";
       GH_TELEMETRY = "false";
