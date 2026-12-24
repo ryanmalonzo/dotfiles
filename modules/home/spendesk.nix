@@ -10,6 +10,10 @@
   home = {
     packages = with pkgs; [ ngrok ];
 
+    # The variable is left unexpanded: pnpm reads it from the environment, so
+    # the token stays out of the Nix store.
+    file.".npmrc".text = "//npm.pkg.github.com/:_authToken=\${GITHUB_TOKEN}\n";
+
     sessionVariables = {
       DD_SITE = "datadoghq.eu";
       DD_TRACE_ENABLED = "false";
