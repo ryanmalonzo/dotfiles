@@ -17,6 +17,7 @@
 - When asked to stack a PR, use the `gh stack` extension; don't just open a plain PR with the first feature branch as its base.
 - Keep the repository's PR template (headings and checklist). Without a template, use `Context`, `Solution` and `How did you QA your code?`.
 - Write one-liners: straightforward, no padding.
+- Write descriptively and impersonally: never use "we" or "I".
 - Context: one bullet with the ticket link, then the problem (not the solution) in one sentence.
 - Solution: one bullet per behaviour change, saying what changes and why in a single sentence. Don't narrate the diff (files, functions, wiring).
 - State impact on consumers a reviewer would worry about (what keeps working, what is now refused), claiming only what was checked.
