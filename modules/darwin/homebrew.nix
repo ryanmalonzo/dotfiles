@@ -19,6 +19,7 @@ _: {
           "hashicorp/tap"
           "netbirdio/tap"
           "nikitabobko/tap"
+          "stablyai/orca"
         ];
     brews = [
       "borders"
@@ -50,6 +51,7 @@ _: {
       "rex-app"
       "slack"
       "spotify"
+      "stablyai/orca/orca"
       "tableplus"
       "tailscale-app"
       "thunderbird"

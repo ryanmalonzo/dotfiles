@@ -3,6 +3,7 @@ _: {
     "/Applications/Brave Browser.app"
     "/Applications/Slack.app"
     "/Applications/Ghostty.app"
+    "/Applications/Orca.app"
     "/Applications/Rex.app"
     "/Applications/TablePlus.app"
     "/Applications/Thunderbird.app"
