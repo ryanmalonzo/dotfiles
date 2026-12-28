@@ -1,5 +1,6 @@
 # General instructions
 - Only add comments over non-obvious pieces of code that does not follow an existing pattern; well-written code should be self-explanatory.
+- Code should only state what it does, never what it doesn't do: don't mention excluded or out-of-scope cases in names, comments, tests or PR descriptions (e.g. test "refuses a user who is neither account owner nor admin", not "refuses controllers").
 - Always use idiomatic, full-length variable names; never use abbreviations.
 - When you commit, write the commit message as a title only: never add a description (body), and never add a `Co-Authored-By` line or any other attribution trailer.
 - When asked to open a PR, never add a watermark or attribution line (e.g. "Generated with Claude Code") at the end of the PR description.
