@@ -31,3 +31,10 @@
 
 # Linting
 - Only run linting/type checking commands on code you've explicitly touched. The rest will be caught during CI.
+
+# Testing
+- Tests encode business logic and behavior, plus genuinely reachable edge cases.
+- Unit tests are cheap and service tests are expensive: cover as much as possible with unit tests and add service tests sparingly.
+- Cover each critical integration path (wiring, persistence, serialization, auth, contracts between services) with one service test, since unit tests with mocks cannot verify it.
+- Money movement, permissions and data migrations get thorough tests regardless of cost.
+- Choose tests by the behavior they protect and stay pragmatic about coverage.
