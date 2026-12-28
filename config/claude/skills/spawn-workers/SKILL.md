@@ -9,6 +9,6 @@ This session is the master and may run outside any repository. Each worker is a 
 
 1. Take the repositories the user names, read each one, and decide which workers the work needs, usually one per repository, and what each is responsible for.
 2. Name each worker `<repository>-<role>`, where `<repository>` is the repository directory name, so names stay unique across projects.
-3. Start each worker with `spawn-worker <repository-path> <name> "<task>"`. The task is the worker's first prompt: state its area, what it owns and what it must not touch.
+3. Start each worker with `spawn-worker <repository-path> <name> "<task>"`. The task is the worker's first prompt: state its area, what it owns and what it must not touch, and start it with "Reply to the master with your name, working directory and branch". That reply is the worker's readiness signal: wait for it before sending coordination messages.
 4. Message workers by name (`@<name>`) to coordinate. Messages arrive as prompts, so keep them short and state decisions that affect other workers, such as interfaces and schemas.
 5. Report to the user which workers were started and what each was given.
