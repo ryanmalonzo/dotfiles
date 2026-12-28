@@ -83,6 +83,7 @@
       ".config/ghostty/config.ghostty".source = ../../config/ghostty/config.ghostty;
       ".aerospace.toml".source = ../../config/aerospace/.aerospace.toml;
       ".claude/CLAUDE.md".source = ../../config/claude/CLAUDE.md;
+      ".claude/skills/cp/SKILL.md".source = ../../config/claude/skills/cp/SKILL.md;
       ".claude/skills/spawn-workers/SKILL.md".source = ../../config/claude/skills/spawn-workers/SKILL.md;
       ".local/bin/spawn-worker" = {
         source = ../../config/bin/spawn-worker;
