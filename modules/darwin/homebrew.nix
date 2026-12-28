@@ -48,7 +48,6 @@ _: {
       "postman"
       "protonvpn"
       "raycast"
-      "rex-app"
       "slack"
       "spotify"
       "stablyai/orca/orca"

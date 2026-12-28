@@ -14,7 +14,6 @@ _: {
     "/Applications/Spotify.app"
     "/Applications/Ghostty.app"
     "/Applications/Orca.app"
-    "/Applications/Rex.app"
     "/Applications/Tailscale.app"
     "/System/Applications/System Settings.app"
   ];
