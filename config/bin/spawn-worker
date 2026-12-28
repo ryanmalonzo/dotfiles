@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repository_path="${1:?usage: spawn-worker <repository-path> <name> [task]}"
+name="${2:?usage: spawn-worker <repository-path> <name> [task]}"
+task="${3:-}"
+
+repository=$(git -C "$repository_path" rev-parse --show-toplevel)
+
+command="exec claude -n $(printf '%q' "$name") -w $(printf '%q' "$name")"
+if [[ -n "$task" ]]; then
+  command+=" $(printf '%q' "$task")"
+fi
+
+osascript - "$repository" "$command" <<'APPLESCRIPT'
+on run argv
+  tell application "Ghostty"
+    set configuration to new surface configuration
+    set initial working directory of configuration to item 1 of argv
+    set initial input of configuration to (item 2 of argv) & linefeed
+    new window with configuration configuration
+  end tell
+end run
+APPLESCRIPT

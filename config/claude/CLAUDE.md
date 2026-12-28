@@ -38,3 +38,6 @@
 - Cover each critical integration path (wiring, persistence, serialization, auth, contracts between services) with one service test, since unit tests with mocks cannot verify it.
 - Money movement, permissions and data migrations get thorough tests regardless of cost.
 - Choose tests by the behavior they protect and stay pragmatic about coverage.
+
+# Delegation
+- When delegating: haiku for search and mechanical edits, sonnet for implementation, opus only for design and hard debugging.
