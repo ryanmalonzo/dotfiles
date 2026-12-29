@@ -13,7 +13,6 @@ _: {
     "/Applications/Thunderbird.app"
     "/Applications/Spotify.app"
     "/Applications/Ghostty.app"
-    "/Applications/Orca.app"
     "/Applications/T3 Code (Beta).app"
     "/Applications/Tailscale.app"
     "/System/Applications/System Settings.app"
