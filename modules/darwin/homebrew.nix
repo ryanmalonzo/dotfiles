@@ -51,6 +51,7 @@ _: {
       "slack"
       "spotify"
       "stablyai/orca/orca"
+      "t3-code"
       "tableplus"
       "tailscale-app"
       "thunderbird"
